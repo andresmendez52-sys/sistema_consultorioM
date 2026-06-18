@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Pacientes - Clínica</title>
+    <style>
+        /* --- Reset y Estilos Generales --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(135deg, #0f4c81, #1c7ed6);
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            color: #0f4c81;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .nombre-clinica h1 {
+            font-size: 1.8rem;
+        }
+
+        .nombre-clinica p {
+            opacity: .9;
+        }
+
+        /* MENU */
+
+        .menu-principal {
+            background: white;
+            display: flex;
+            padding: 0 8%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+        }
+
+        .menu-principal a {
+            text-decoration: none;
+            color: #555;
+            padding: 18px 25px;
+            font-weight: 600;
+            transition: .3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .menu-principal a:hover {
+            background: #f4f8fb;
+            color: #1c7ed6;
+        }
+
+        .menu-principal .activo {
+            color: #1c7ed6;
+            border-bottom: 3px solid #1c7ed6;
+        }
+
+        @media(max-width:900px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .menu-principal {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+        }
+
+        /* --- Buscador --- */
+        .busqueda {
+            padding: 30px 8%;
+        }
+
+        .busqueda h2 {
+            color: #0f4c81;
+            margin-bottom: 20px;
+        }
+
+        .barra-busqueda {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .barra-busqueda input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .barra-busqueda input:focus {
+            border-color: #1c7ed6;
+        }
+
+        .barra-busqueda button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #1c7ed6;
+            color: white;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .barra-busqueda button:hover {
+            background: #1565c0;
+        }
+
+        .nuevo {
+            background: #2ecc71 !important;
+        }
+
+        .nuevo:hover {
+            background: #27ae60 !important;
+        }
+
+        /* --- Tabla de Pacientes --- */
+        .tabla-pacientes {
+            padding: 0 8%;
+        }
+
+        .tabla-pacientes table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
+
+        th {
+            background: #1c7ed6;
+            color: white;
+            padding: 14px 12px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 14px 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            color: #495057;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f5f8ff;
+        }
+
+        /* --- Botones de Acción --- */
+        .ver {
+            background: #0f4c81;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 5px;
+            transition: background 0.2s;
+        }
+
+        .ver:hover {
+            background: #0b3860;
+        }
+
+        .editar {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .editar:hover {
+            background: #d6840d;
+        }
+
+        /* --- Tarjetas de Estadísticas --- */
+        .estadisticas {
+            margin: 30px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+            border: 1px solid #eee;
+        }
+
+        .card h3 {
+            color: #0f4c81;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            font-size: 2rem;
+            margin-top: 10px;
+            color: #1c7ed6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo-container">
+
+            <div class="logo">
+                🏥
+            </div>
+
+            <div class="nombre-clinica">
+                <h1>Clínica SaludPlus</h1>
+                <p>Sistema Integral de Gestión Médica</p>
+            </div>
+
+        </div>
+
+    </header>
+
+    <nav class="menu-principal">
+
+        <a href="{% url 'inicio' %}">
+            Panel Principal
+        </a>
+
+        <a href="{% url 'expedientes' %}">
+            Expedientes
+        </a>
+
+        <a href="{% url 'pacientes' %}" class="activo">
+            Pacientes
+        </a>
+
+        <a href="{% url 'citas' %}">
+            Citas
+        </a>
+
+    </nav>
+
+    <section class="busqueda">
+        <h2>Gestión de Pacientes</h2>
+        <div class="barra-busqueda">
+            <input type="text" placeholder="Buscar por ID o nombre...">
+            <button>Buscar</button>
+            <button class="nuevo">Registrar Paciente</button>
+        </div>
+    </section>
+
+    <section class="tabla-pacientes">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Sexo</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1001</td>
+                    <td>Juan Pérez</td>
+                    <td>35</td>
+                    <td>M</td>
+                    <td>6861234567</td>
+                    <td>
+                        <button class="ver">Informacion</button>
+                        <button class="editar">Editar</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>1002</td>
+                    <td>María López</td>
+                    <td>28</td>
+                    <td>F</td>
+                    <td>6869876543</td>
+                    <td>
+                        <button class="ver">Informacion</button>
+                        <button class="editar">Editar</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>1003</td>
+                    <td>Carlos Sánchez</td>
+                    <td>42</td>
+                    <td>M</td>
+                    <td>6865554444</td>
+                    <td>
+                        <button class="ver">Informacion</button>
+                        <button class="editar">Editar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="estadisticas">
+        <div class="card">
+            <h3>Total Pacientes</h3>
+            <p>1250</p>
+        </div>
+        <div class="card">
+            <h3>Hombres</h3>
+            <p>620</p>
+        </div>
+        <div class="card">
+            <h3>Mujeres</h3>
+            <p>630</p>
+        </div>
+    </section>
+
+</body>
+
+</html>

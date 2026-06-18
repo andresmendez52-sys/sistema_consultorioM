@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica SaludPlus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f4f8fb;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(135deg, #0f4c81, #1c7ed6);
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            color: #0f4c81;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .nombre-clinica h1 {
+            font-size: 1.8rem;
+        }
+
+        .nombre-clinica p {
+            opacity: .9;
+        }
+
+        .botones {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            transition: .3s;
+        }
+
+        .btn-afiliar {
+            background: #f39c12;
+        }
+
+        .btn-afiliar:hover {
+            background: #d68910;
+        }
+
+        .btn-cita {
+            background: #2ecc71;
+        }
+
+        .btn-cita:hover {
+            background: #27ae60;
+        }
+
+        /* FECHA */
+
+        .fecha {
+            margin: 20px 8%;
+            font-size: 1.1rem;
+            color: #0f4c81;
+            font-weight: bold;
+        }
+
+        /* CONTENIDO */
+
+        .contenedor {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            padding: 0 8%;
+        }
+
+        /* MENU */
+
+        .menu-principal {
+            background: white;
+            display: flex;
+            padding: 0 8%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+        }
+
+        .menu-principal a {
+            text-decoration: none;
+            color: #555;
+            padding: 18px 25px;
+            font-weight: 600;
+            transition: .3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .menu-principal a:hover {
+            background: #f4f8fb;
+            color: #1c7ed6;
+        }
+
+        .menu-principal .activo {
+            color: #1c7ed6;
+            border-bottom: 3px solid #1c7ed6;
+        }
+
+        /* TABLA */
+
+        .tabla-citas {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
+
+        .tabla-citas h2 {
+            margin-bottom: 15px;
+            color: #0f4c81;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1c7ed6;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f8ff;
+        }
+
+        /* ESTADISTICAS */
+
+        .panel-lateral {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
+
+        .card h3 {
+            color: #0f4c81;
+            margin-bottom: 10px;
+        }
+
+        .numero {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1c7ed6;
+        }
+
+        /* RESUMEN */
+
+        .resumen {
+            margin: 30px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .resumen-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+            text-align: center;
+        }
+
+        .resumen-card h3 {
+            color: #0f4c81;
+            margin-bottom: 10px;
+        }
+
+        .resumen-card p {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1c7ed6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 40px;
+            background: #0f4c81;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width:900px) {
+
+            .contenedor {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .botones {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo-container">
+
+            <div class="logo">
+                🏥
+            </div>
+
+            <div class="nombre-clinica">
+                <h1>Clínica SaludPlus</h1>
+                <p>Sistema Integral de Gestión Médica</p>
+            </div>
+
+        </div>
+
+        <div class="botones">
+
+            <button class="btn btn-afiliar" onclick="afiliarPaciente()">
+                Afiliar Paciente
+            </button>
+
+            <button class="btn btn-cita" onclick="agendarCita()">
+                Agendar Cita
+            </button>
+
+        </div>
+
+    </header>
+
+    <nav class="menu-principal">
+
+        <a href="{% url 'inicio' %}">
+            Panel Principal
+        </a>
+
+        <a href="{% url 'expedientes' %}">
+            Expedientes
+        </a>
+
+        <a href="{% url 'pacientes' %}">
+            Pacientes
+        </a>
+
+        <a href="{% url 'citas' %}">
+            Citas
+        </a>
+
+    </nav>
+
+    <div class="fecha" id="fechaActual"></div>
+
+    <section class="contenedor">
+
+        <div class="tabla-citas">
+
+            <h2>Citas Programadas para Hoy</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID Paciente</th>
+                        <th>Área</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>1001</td>
+                        <td>Dentista</td>
+                        <td>12/06/2026</td>
+                        <td>09:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>1002</td>
+                        <td>Optometrista</td>
+                        <td>12/06/2026</td>
+                        <td>09:30 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>1003</td>
+                        <td>Estudios</td>
+                        <td>12/06/2026</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>1004</td>
+                        <td>Dentista</td>
+                        <td>12/06/2026</td>
+                        <td>11:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>1005</td>
+                        <td>Estudios</td>
+                        <td>12/06/2026</td>
+                        <td>11:30 AM</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="panel-lateral">
+
+            <div class="card">
+                <h3>Dentista</h3>
+                <div class="numero">12</div>
+                <p>Pacientes</p>
+            </div>
+
+            <div class="card">
+                <h3>Optometría</h3>
+                <div class="numero">8</div>
+                <p>Pacientes</p>
+            </div>
+
+            <div class="card">
+                <h3>Estudios</h3>
+                <div class="numero">15</div>
+                <p>Pacientes</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="resumen">
+
+        <div class="resumen-card">
+            <h3>Pacientes Atendidos Hoy</h3>
+            <p id="atendidos">0</p>
+        </div>
+
+        <div class="resumen-card">
+            <h3>Citas del Día</h3>
+            <p>35</p>
+        </div>
+
+        <div class="resumen-card">
+            <h3>Próxima Cita</h3>
+            <p style="font-size:1.2rem;">09:00 AM</p>
+        </div>
+
+        <div class="resumen-card">
+            <h3>Expedientes Registrados</h3>
+            <p>1250</p>
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Clínica SaludPlus | Sistema de Gestión Médica
+    </footer>
+
+    <script>
+
+        function afiliarPaciente() {
+            alert("Abrir módulo de afiliación de pacientes");
+        }
+
+        function agendarCita() {
+            alert("Abrir módulo de citas");
+        }
+
+        function actualizarFecha() {
+
+            let fecha = new Date();
+
+            document.getElementById("fechaActual").innerHTML =
+                + fecha.toLocaleDateString('es-MX') +
+                + fecha.toLocaleTimeString('es-MX');
+        }
+
+        actualizarFecha();
+        setInterval(actualizarFecha, 1000);
+
+        function animarContador(id, objetivo) {
+
+            let valor = 0;
+
+            let intervalo = setInterval(() => {
+
+                valor++;
+
+                document.getElementById(id).textContent = valor;
+
+                if (valor >= objetivo) {
+                    clearInterval(intervalo);
+                }
+
+            }, 20);
+
+        }
+
+        animarContador("atendidos", 128);
+
+    </script>
+
+</body>
+
+</html>

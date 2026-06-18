@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica SaludPlus - Gestión Médica</title>
+    <style>
+        /* --- Estilos Globales y Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: white;
+        }
+
+        /* --- Header y Logo --- */
+        header {
+            background-color: #0f4c81;
+            padding: 20px 8%;
+            border-bottom: 1px solid white;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .nombre-clinica h1 {
+            font-size: 1.8rem;
+        }
+
+        .nombre-clinica p {
+            opacity: .9;
+        }
+
+
+        /* --- Menú de Navegación --- */
+        .menu-principal {
+            background: white;
+            display: flex;
+            padding: 0 8%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+        }
+
+        .menu-principal a {
+            text-decoration: none;
+            color: #555;
+            padding: 18px 25px;
+            font-weight: 600;
+            transition: .3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .menu-principal a:hover {
+            background: #f4f8fb;
+            color: #1c7ed6;
+        }
+
+        .menu-principal .activo {
+            color: #1c7ed6;
+            border-bottom: 3px solid #1c7ed6;
+        }
+
+
+        /* --- Sección de Búsqueda --- */
+        .busqueda {
+            padding: 30px 8%;
+        }
+
+        .busqueda h2 {
+            color: #0f4c81;
+            margin-bottom: 20px;
+        }
+
+        .barra-busqueda {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .barra-busqueda input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .barra-busqueda input:focus {
+            border-color: #1c7ed6;
+        }
+
+        .barra-busqueda button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #1c7ed6;
+            color: white;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .barra-busqueda button:hover {
+            background: #1565c0;
+        }
+
+        .barra-busqueda .nuevo {
+            background: #2ecc71;
+        }
+
+        .barra-busqueda .nuevo:hover {
+            background: #27ae60;
+        }
+
+        /* --- Tabla de Expedientes --- */
+        .tabla-expedientes {
+            padding: 0 8%;
+            margin-bottom: 30px;
+        }
+
+        .tabla-expedientes table {
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            border-collapse: collapse;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .05);
+        }
+
+        .tabla-expedientes th,
+        .tabla-expedientes td {
+            padding: 15px 20px;
+            text-align: left;
+        }
+
+        .tabla-expedientes th {
+            background-color: #f1f3f5;
+            color: #495057;
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .tabla-expedientes td {
+            border-bottom: 1px solid #eee;
+            color: #495057;
+        }
+
+        .tabla-expedientes tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ver-btn {
+            background: #0f4c81;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .ver-btn:hover {
+            background: #135f9f;
+        }
+
+        /* --- Sección de Estadísticas (Tarjetas) --- */
+        .estadisticas {
+            margin: 30px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .05);
+            border: 1px solid #eee;
+        }
+
+        .card h3 {
+            color: #0f4c81;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            margin-top: 10px;
+            font-size: 2.2rem;
+            color: #1c7ed6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo">🏥</div>
+            <div class="nombre-clinica">
+                <h1>Clínica SaludPlus</h1>
+                <p>Sistema Integral de Gestión Médica</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu-principal">
+        <a href="{% url 'inicio' %}">
+            Panel Principal
+        </a>
+        <a href="{% url 'expedientes' %}">
+            Expedientes
+        </a>
+        <a href="{% url 'pacientes' %}">
+            Pacientes
+        </a>
+        <a href="{% url 'citas' %}">
+            citas
+        </a>
+    </nav>
+
+    <section class="busqueda">
+        <h2>Gestión de Expedientes</h2>
+        <div class="barra-busqueda">
+            <input type="text" placeholder="Ingrese ID del paciente..." id="buscarPaciente">
+            <button onclick="buscarExpediente()">Buscar</button>
+            <button class="nuevo">Nuevo Expediente</button>
+        </div>
+    </section>
+
+    <section class="tabla-expedientes">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Sexo</th>
+                    <th>Última Consulta</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaPacientes">
+                <tr>
+                    <td>1001</td>
+                    <td>Juan Pérez</td>
+                    <td>35</td>
+                    <td>M</td>
+                    <td>10/06/2026</td>
+                    <td>
+                        <button class="ver-btn">Ver Expediente</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>1002</td>
+                    <td>María López</td>
+                    <td>28</td>
+                    <td>F</td>
+                    <td>08/06/2026</td>
+                    <td>
+                        <button class="ver-btn">Ver Expediente</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>1003</td>
+                    <td>Carlos Sánchez</td>
+                    <td>42</td>
+                    <td>M</td>
+                    <td>12/06/2026</td>
+                    <td>
+                        <button class="ver-btn">Ver Expediente</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="estadisticas">
+        <div class="card">
+            <h3>Total de Expedientes</h3>
+            <p>1250</p>
+        </div>
+        <div class="card">
+            <h3>Consultas del Mes</h3>
+            <p>342</p>
+        </div>
+        <div class="card">
+            <h3>Nuevos Pacientes</h3>
+            <p>18</p>
+        </div>
+    </section>
+
+    <script>
+        function buscarExpediente() {
+            let id = document.getElementById("buscarPaciente").value;
+            alert("Buscar expediente del paciente: " + id);
+        }
+    </script>
+
+</body>
+
+</html>
